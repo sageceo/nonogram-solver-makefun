@@ -269,7 +269,8 @@ const INPUT = process.env.MAKEFUN_INPUT_DIR ?? '/input';
 const OUTPUT = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 for (const id of readdirSync(INPUT).sort()) {
   const puzzle = readPuzzle(readFileSync(join(INPUT, id, 'puzzle.txt'), 'utf8'));
-  const BUDGET = Math.max(puzzle.width, puzzle.height) >= 50 ? 100000 : 200000;
+  const S = Math.max(puzzle.width, puzzle.height);
+  const BUDGET = S >= 50 ? 10000 : 100000;
   let grid = null;
   try {
     const r = search(puzzle, { limit: 1, budget: BUDGET, probing: true });
